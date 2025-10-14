@@ -283,6 +283,10 @@ end
 
 --Changed to SystemFS because blt's one sometimes fucks up the strings.
 function FileIO:GetFiles(path)
+	if not file.DirectoryExists(path) then
+		return {}
+	end
+
 	if SystemFS and SystemFS.list then
 		return SystemFS:list(path)
 	else
